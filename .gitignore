@@ -3,3 +3,4 @@ dist
 .vercel
 .claude
 tsconfig.tsbuildinfo
+.DS_Store
