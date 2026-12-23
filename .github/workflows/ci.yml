@@ -12,10 +12,12 @@ concurrency:
 permissions:
   contents: read
 
+# Runs on the G14 when the repo variable CI_RUNNER is `g14` (no paid minutes); without it, on GitHub.
+# See tools/actions-runner in the ops repo.
 jobs:
   build:
     name: Types and build
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
