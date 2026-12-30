@@ -119,11 +119,20 @@ final class ProbeViewController: UIViewController {
 
 @main
 final class ProbeApp: UIResponder, UIApplicationDelegate {
+  // Apps built with the iOS 27 SDK must use scenes: UIKit stops them at launch otherwise.
+  func application(_ application: UIApplication, configurationForConnecting session: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+    let config = UISceneConfiguration(name: nil, sessionRole: session.role)
+    config.delegateClass = ProbeScene.self
+    return config
+  }
+}
+
+final class ProbeScene: UIResponder, UIWindowSceneDelegate {
   var window: UIWindow?
-  func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-    window = UIWindow(frame: UIScreen.main.bounds)
+  func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
+    guard let scene = scene as? UIWindowScene else { return }
+    window = UIWindow(windowScene: scene)
     window?.rootViewController = ProbeViewController()
     window?.makeKeyAndVisible()
-    return true
   }
 }

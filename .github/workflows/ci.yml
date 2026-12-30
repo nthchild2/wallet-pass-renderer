@@ -1,23 +1,23 @@
-# Runs on every PR; the reviewer does not merge until it passes. A new commit cancels the previous run.
+# Runs on every PR and on main. A new commit cancels the previous run.
 # `npm run test:layout` is not here: it compares against Apple fonts and only runs on macOS.
 name: CI
 
 on:
   pull_request:
+  push:
+    branches: [main]
 
 concurrency:
-  group: ci-${{ github.head_ref }}
+  group: ci-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
 
 permissions:
   contents: read
 
-# Runs on the G14 when the repo variable CI_RUNNER is `g14` (no paid minutes); without it, on GitHub.
-# See tools/actions-runner in the ops repo.
 jobs:
   build:
     name: Types and build
-    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

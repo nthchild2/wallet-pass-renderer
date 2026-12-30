@@ -2,6 +2,8 @@
 
 A browser-only previewer for **classic** Apple Wallet passes: boarding pass, coupon, event ticket, generic and store card. The newer poster layouts (poster event tickets, iOS 27's `posterGeneric`) and semantic boarding passes are out of scope.
 
+Try it at [walletpass-renderer.vercel.app](https://walletpass-renderer.vercel.app).
+
 ```bash
 npm install
 npm run dev
@@ -68,3 +70,6 @@ It renders every combination of empty, short, full and overlong field groups and
 - `src/dev/layoutAudit.tsx`: the layout stress test (dev only)
 - `scripts/make-samples.mjs`: regenerates the unsigned sample passes in `public/samples/` (`npm run samples`), handy for testing "Open .pkpass"
 
+## License
+
+[MIT](LICENSE). Not affiliated with Apple. Apple Wallet and PassKit are trademarks of Apple Inc.
