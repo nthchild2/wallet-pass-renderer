@@ -2,7 +2,7 @@
 
 A browser-only previewer for **classic** Apple Wallet passes: boarding pass, coupon, event ticket, generic and store card. The newer poster layouts (poster event tickets, iOS 27's `posterGeneric`) and semantic boarding passes are out of scope.
 
-Try it at [walletpass-renderer.vercel.app](https://walletpass-renderer.vercel.app).
+Try it at [walletpass-renderer.vercel.app](https://walletpass-renderer.vercel.app). Every push to `main` updates it.
 
 ```bash
 npm install
